@@ -8,6 +8,14 @@
   Break the production line it guards, confirm the test fails, then restore it.
 - Tests (unit tests, integration tests, E2E tests) should state what the specification is, not the implementation.
 
+## Describing what you did
+
+- Make reported work and checks reproducible (PR Confirmation, issues, comments)
+    - Give setup, exact commands, and scripts, with the directory to run them from
+    - State the expected output
+    - Inline scripts that live outside the repo (e.g., a scratchpad), or mark them as not in the repo
+- Run the steps as written before sharing them
+
 ## Sentence length
 
 - Make code comments or document sentences as short as possible
