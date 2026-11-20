@@ -2,9 +2,11 @@
 
 ## Tests
 
-Follow a standard TDD (Red-Green-Refactor) flow.
-
-Tests (unit tests, integration tests, E2E tests) should state what the specification is, not the implementation.
+- Follow a standard TDD (Red-Green-Refactor) flow.
+- Divide sections with AAA-style comments.
+- Also do mutation tests whenever possible.
+  Break the production line it guards, confirm the test fails, then restore it.
+- Tests (unit tests, integration tests, E2E tests) should state what the specification is, not the implementation.
 
 ## Sentence length
 
