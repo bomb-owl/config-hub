@@ -1,6 +1,6 @@
 [settings]
 minimum_release_age = "5d"
-minimum_release_age_excludes = ["claude-code"]
+minimum_release_age_excludes = ["claude-code", "gh"]
 
 [tools]
 "github:alltuner/mise-completions-sync" = { version = "latest", os = ["linux", "macos"] }  # no windows build
