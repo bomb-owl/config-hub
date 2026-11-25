@@ -1,0 +1,28 @@
+#!zsh
+# Reset <prefix>-worktree-<name> to base/<name> at develop.
+
+local top name
+top=$(git rev-parse --show-toplevel 2>/dev/null) || {
+   print -u2 "Skip: not in a git repository"
+   return 1
+}
+
+# Linked worktrees have a git dir separate from the common one.
+if [[ $(git rev-parse --absolute-git-dir) == $(cd "$(git rev-parse --git-common-dir)" && pwd -P) ]]; then
+   print -u2 "Skip: not in a linked worktree"
+   return 1
+fi
+
+name=${${top:t}##*-worktree-}
+if [[ $name == ${top:t} ]]; then
+   print -u2 "Skip: ${top:t} does not match *-worktree-<name>"
+   return 1
+fi
+
+# Untracked files count too: checkout may refuse to overwrite them.
+if [[ -n $(git -C "$top" status --porcelain) ]]; then
+   print -u2 "Skip: ${top:t} is dirty"
+   return 1
+fi
+
+git -C "$top" checkout "base/$name" && git -C "$top" reset --hard develop

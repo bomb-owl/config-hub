@@ -281,6 +281,7 @@ fi
 
 if (( $+commands[git] )); then
    autoload -Uz git-root
+   autoload -Uz git-worktree-reset
 fi
 
 if (( $+commands[git] && $+commands[fzf] )); then
